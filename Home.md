@@ -1,16 +1,27 @@
 # Applying Concepts to the C++20 Standard Library
 
-## Abstract
-This paper suggests a plan for integrating use of the newly approved C++ core language Concepts feature [**ref needed**] into the C++ standard library. The plan has several major components:
-
-* Proposed C++20 working paper changes based on the Ranges TS library front matter and fundamental concepts sections. These changes break no existing code. They are mature enough to go into the WP very soon since they are derived from existing standard library prose requirements and follow the recommendations of the Palo Alto group [**ref needed**].
-
-* A suggested strategy to move the remainder of the Ranges TS, often referred to as "STL2", into the standard library in a staged way designed to ease the transition of the standard library itself, the existing C++ codebase, and of C++ programmers.
-
-* Identification of transition questions that remain to be answered. 
-
 ## Background
-At the July 2018 meeting, the C++ Standards Committee's Library Evolution Working Group (LEWG) ...
+
+The Library Extensions Working Group (LEWG) in Toronto asked for a white paper on:
+
+* How can the C++ Concepts core language feature best be applied to the standard library?
+* What policies should the LEWG and LWG adopt to guide and facilitate such adoption?
+* What questions about such adoption need further study?
+
+Walter Brown, Nico Josuttis, and Beman Dawes volunteered to lead this effort. Eric Niebler and Casey Carter were recruited to provided their _Ranges TS_ based expertise.
+
+## Big Picture Questions
+
+### How can the C++ Concepts core language feature best be applied to the standard library?
+* The basis has to be the _Ranges TS_. It encapsulates the committee's knowledge and experience of fundamental Concepts and how they can improve the existing standard library.
+* The _Ranges TS_ has two separable components; fundamental concepts and so-called STL2 revisions of existing library components. **The characteristics of these two components are quite different, so they need to be adopted separately.**
+
+> Characteristics of fundamental concepts [TS REF]
+> * These are new language constructs; adding them to the standard library will break no existing code (modulo code already broken by the new keywords).
+> * They are based for the most part on existing Requirements, many of which have been used by the standard library since its inception.
+> * Failure to standardize them quickly is likely to result in proliferation of similar but subtly different user-supplied concepts, often with the same names. Confusion seems inevitable.   
+   
+
 
 ## Library Policy
 
