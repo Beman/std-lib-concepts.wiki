@@ -66,11 +66,13 @@ Walter Brown, Nico Josuttis, Bob Steagall, and Beman Dawes volunteered to lead t
 
 > LEWG/LWG publicize the need for users to test their codebases large and small against the [_Ranges TS_](wg21.link/ranges), and report their results and impressions to the committee. Action plan and Leads needed.
 
-**Rationale:** 
+**Rationale:**
 
-#### LEWG/LWG Concepts Expertise Development Recommendation
+#### Concepts Expertise Development Recommendation
 
-> LEWG/LWG members themselves need to develop their expertise and experience with the _Ranges TS_. Action plan and Leads needed.
+> LEWG/LWG members need to develop their expertise and experience with the _Ranges TS_. Ditto the C++ community as a whole. Action plan and Leads needed.
+
+**Rationale:** Currently the committee's expertise and experience with C++ concepts and the _Ranges TS_ is concentrated in a small number of people, some of whom also have major commitments with other working groups. Yet to fully apply concepts to the standard library is going to require lots work by lots of people, both inside and outside the committee if it to happen reasonably quickly. Focusing attention on this need to build expertise and experience is done on the assumption that the first step in solving a need is to recognize that the need exists. 
  
 ### Should TS Clause 8, _General utilities library_, be part of the fundamental concepts proposal or the stl2 proposal?
 **To Be Decided**
