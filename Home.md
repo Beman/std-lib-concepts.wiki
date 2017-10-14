@@ -3,6 +3,8 @@
 | Document Number: | D0802R0 |
 | Date: | 2017-10-11 |
 | Reply-to: | Beman Dawes \<bdawes at acm dot org\> |
+|           | Nicolai Josuttis \<nico at josuttis.de\> |
+|           | Walter E. Brown \<webrown.cpp at gmail.com\> |
 | Audience: | Library, Library Evolution |
 
 # Applying Concepts to the Standard Library [R0]
@@ -26,28 +28,28 @@ Walter Brown, Nico Josuttis, Bob Steagall, and Beman Dawes volunteered to lead t
 
 ## Big Picture Questions
 
-### How can the C++ Concepts core language feature best be applied to the standard library?
+### How can the C++ Concepts core language feature be best applied to the standard library?
 
 * The basis for introducing concepts to the standard library has to be the [_Ranges TS_](wg21.link/ranges). It encapsulates the committee's knowledge and experience with fundamental library concepts and how these library concepts can be applied to improve the existing standard library. The _Ranges TS_ has been implemented and exposed to the C++ community for several years; any other approach would be pure invention and speculation.
 
 * The _Ranges TS_ has two separable components; the fundamental concepts library (TS Clauses 6 & 7), and revisions of existing library components (TS Clauses 8-12, also known as STL2). **The characteristics of these two components are quite different, so they need to be adopted separately.**
 
-The fundamental concepts are mature and well-known, being based on standard library requirements that have been developed and refined from C++98 onward. Because concepts are an entirely new core language feature, these fundamental concepts can be defined in the standard library without breaking any existing C++ code (modulo the usual namespace caveats).  Furthermore, failure to standardize these fundamental concepts quickly is likely to result in proliferation of similar but subtly different user-supplied concepts, often with the same names. Confusion seems inevitable.
+The fundamental concepts are mature and well-known, as they are based on standard library requirements that have been developed and refined from C++98 onward. Because concepts are an entirely new core language feature, these fundamental concepts can be defined in the standard library without breaking any existing C++ code (modulo the usual namespace caveats).  Furthermore, failure to standardize these fundamental concepts quickly is likely to result in proliferation of similar but subtly different user-supplied concepts, often with the same names. Confusion seems inevitable under such circumstances.
 
-#### Recommendation 1 Fundamental Concepts
+#### Recommendation 1: Fundamental Concepts
 > _Ranges TS_ clauses 6 (Library introduction) and 7 (Concepts library) should go into the C++20 WP as soon as a proposal can be prepared and processed by LEWG/LWG. Casey Carter and Eric Niebler are recommended to lead this effort, and it is further recommended they be given sufficient authority to include other fundamental material from the _Ranges TS_. 
 
 The STL2 portion of the Ranges TS introduces numerous improvements over the traditional standard template library (STL). STL has the potential to break existing code because it does not exactly duplicate the current requirements of the standard library. Trying to exactly duplicate the current library requirements is not desirable; they are too flawed and trying to duplicate them exactly contributed to the failure of the C++11 concept effort. Furthermore, STL2 has not yet been deployed in large codebases, so the extent of code breakage is not yet known. STL2 needs to develop more real-world usage experience. Meanwhile, the LEWG/LWG needs to develop more concepts expertise and needs to develop a library breakage mitigation policy as proposed in [P0684](wg21.link/p0684) before STL2 can be integrated into the standard library.
 
-#### Recommendation 2 - Mitigate STL2 user code breakage
+#### Recommendation 2: Mitigate STL2 user code breakage
 
 > LEWG/LWG develop a library breakage mitigation approach for STL2 as suggested in [P0684](wg21.link/p0684) before STL2 can be adopted into the standard library. Titus Winters and Howard Hinnant are recommended to lead this effort.
 
-#### Recommendation 3 - Solicit _Ranges TS_ user feedback
+#### Recommendation 3: Solicit _Ranges TS_ user feedback
 
 > LEWG/LWG publicize the need for users to test their codebases large and small against the [_Ranges TS_](wg21.link/ranges), and report their results and impressions to the committee. Action plan and Leads needed.
 
-#### Recommendation 4 - Encourage LEWG/LWG expertise
+#### Recommendation 4: Encourage LEWG/LWG expertise
 
 > LEWG/LWG members themselves need to develop their expertise and experience with the _Ranges TS_. Action plan and Leads needed.
  
@@ -58,7 +60,7 @@ The STL2 portion of the Ranges TS introduces numerous improvements over the trad
 
 The "Big Picture" section above aims at enabling the C++ Concepts framework for the standard library. This "Library Policies" section aims to establish library polices to guide C++ Concept use in proposals for new library components, for modifying existing library components, and for resolving library issues.
 
-#### Policy 1 - [Fundamental library concepts](recommendation-1) Required
+#### Policy 1: [Fundamental library concepts](recommendation-1) Required
 
 >The standard library will adopt no uses of C++ Concepts until [fundamental library concepts](recommendation-1) have been voted into the WP.
 
@@ -68,17 +70,17 @@ This is similar to the LWG/LEWG policy of not adopting use of a core language fe
 
 There is usually no concern that new library components can break existing user code. So the primary constraints on use of concepts in new library proposals is simply their lack of familiarity and limited compiler support. Both of these will be resolved as time passes.
 
-#### Policy 2 - Use [fundamental library concepts](recommendation-1) where applicable
+#### Policy 2: Use [fundamental library concepts](recommendation-1) where applicable
 
 > New library components should use [fundamental library concepts](recommendation-1) rather than traditional requirements where applicable. As always, each library proposal is evaluated on its merits.
 
-#### Policy 3 - New concepts acceptable
+#### Policy 3: New concepts acceptable
 
-> New library component proposals may define new concepts where appropriate. See [How to design good concepts and use them well](wg21.link/p0557) by Bjarne Stroustrup. As always, each library proposal is evaluated on its merits. Proposal authors should be aware that defining a lot of new concepts may initially cause delays in proposal evaluation and acceptance. As experience with concepts develop, the reverse may occur - it may become difficult to get proposals accepted unless they are fully conceptized.
+> New library component proposals may define new concepts where appropriate. See [How to design good concepts and use them well](wg21.link/p0557) by Bjarne Stroustrup. As always, each library proposal is evaluated on its merits. Proposal authors should be aware that defining many new concepts may initially cause delays in proposal evaluation and acceptance. As experience with concepts develop, the reverse may occur: it may become difficult to get proposals accepted unless they are fully conceptized.
 
 ### Existing Library Components
 
 [_Here be dragons_](en.wikipedia.org/wiki/Here_be_dragons).
 
-The way to slay these dragons is to demonstrate most do not exist, and pull the teeth of those that do exist. Support [_C++ Stability, Velocity, and Deployment Plans_](wg21.link/p0684) as our best hope for dragon dentistry, and encourage users to test with the [_Ranges TS_](wg21.link/ranges) and report their results.
+The way to slay these dragons is to demonstrate that most do not exist, and pull the teeth of those that do exist. Support [_C++ Stability, Velocity, and Deployment Plans_](wg21.link/p0684) as our best hope for dragon dentistry, and encourage users to test with the [_Ranges TS_](wg21.link/ranges) and report their results.
 
