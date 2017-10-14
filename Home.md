@@ -36,6 +36,22 @@ Walter Brown, Nico Josuttis, Bob Steagall, and Beman Dawes volunteered to lead t
 
 The fundamental concepts are mature and well-known, as they are based on standard library requirements that have been developed and refined from C++98 onward. Because concepts are an entirely new core language feature, these fundamental concepts can be defined in the standard library without breaking any existing C++ code (modulo the usual namespace caveats).  Furthermore, failure to standardize these fundamental concepts quickly is likely to result in proliferation of similar but subtly different user-supplied concepts, often with the same names. Confusion seems inevitable under such circumstances.
 
+#### Library Introduction Recommendation
+
+> Clause 20 of the WP, _Library Introduction_, should be updated with _Ranges TS_ clauses 6 (Library introduction) and the related proposals and issues listed below as soon as a proposal can be prepared and processed by LEWG/LWG. It is suggested that Jonathan Wakely or some other LWG expert well-versed in writing library-wide standardese be recruited to lead this effort.
+
+**Rationale:** _Library Introduction_ is where the standard mandates how the rest of the library is specified. Without C++ concept related _Library Introduction_ additions, adoption of concepts in the library would likely be inconsistent and chaotic.  
+
+**Related proposals:**
+* [P0411](wg21.link/p0411) _Separating Library Requirements and Preconditions_ by Jonathan Wakely.
+* Walter's paper.
+* Nico's paper.
+ 
+**Specific issues:**
+* Recommended or required conventions, such as "use CamelCase for concepts".
+* Policies for dealing with traits that are not necessarily traits; "concepts should be semantics, traits are often syntactic".
+* ABI breaks with concepts/requires. _Private email discussions need to be publicly summarized._
+
 #### Recommendation 1: Fundamental Concepts
 > _Ranges TS_ clauses 6 (Library introduction) and 7 (Concepts library) should go into the C++20 WP as soon as a proposal can be prepared and processed by LEWG/LWG. Casey Carter and Eric Niebler are recommended to lead this effort, and it is further recommended they be given sufficient authority to include other fundamental material from the _Ranges TS_. 
 
