@@ -85,13 +85,13 @@ The "Big Picture" section above aims at enabling the C++ Concepts framework for 
 
 ### Policy: Build the foundations for Concepts first
 
->The standard library will adopt no uses of C++ Concepts until the [Library Introduction](#library-introduction-recommendation) and [Fundamental Library Concepts](#fundamental-library-concepts-recommendation) recommendations have been voted into the WP.
+>The standard library will adopt no uses of C++ Concepts until the [Library Introduction](#recommendation-library-introduction) and [Fundamental Library Concepts](#recommendation-fundamental-library-concepts) recommendations have been voted into the WP.
 
-**Rationale:** This is similar to the current LWG/LEWG policy of not adopting use of a core language feature until that feature is actually voted into the WP. Similarly, it is unwise to adopt library motions that depend on library front-matter and fundamental library concepts until until they are actually voted into the WP. This applies equally to new library components, existing components, and library issue resolutions.
+**Rationale:** This is similar to the current LWG/LEWG policy of not adopting use of a core language feature until that feature is actually voted into the WP. Similarly, it is unwise to adopt library motions that depend on library front-matter and fundamental library concepts until they are actually voted into the WP. This applies equally to new library components, existing components, and library issue resolutions.
 
-### Policy: Specify [fundamental library concepts](#fundamental-library-concepts-recommendation) where applicable in new library components
+### Policy: Specify [fundamental library concepts](#recommendation-fundamental-library-concepts) where applicable in new library components
 
-> New library components should specify [fundamental library concepts](#fundamental-library-concepts-recommendation) rather than traditional requirements where applicable. As always, each library proposal is evaluated on its merits.
+> New library components should specify [fundamental library concepts](#recommendation-fundamental-library-concepts) rather than traditional requirements where applicable. As always, each library proposal is evaluated on its merits.
 
 **Rationale:** There is usually no concern that new library components can break existing user code. The primary constraint on use of concepts in new library proposals is simply their lack of familiarity and limited compiler support. Both of these will be resolved as time passes.
 
@@ -103,6 +103,6 @@ The "Big Picture" section above aims at enabling the C++ Concepts framework for 
 
 **Rationale:** [_Here be dragons_](https://en.wikipedia.org/wiki/Here_be_dragons). At the moment we simply do not know the extent of user code breakage that will be caused by applying C++ concepts as proposed by the _Ranges TS_. We do know that simply adding constraints via *requires-clause*s as replacements for now-traditional `enable-if` SFINAE is detectable, and that it has the potential to affect user code.  (See [`enable_if` vs. `requires`: A Case Study](https://wg21.link/p0552).)
 
-The way to slay these dragons is to demonstrate that most do not exist, and to pull the teeth of those that do exist. Support [_C++ Stability, Velocity, and Deployment Plans_](https://wg21.link/p0684) as our best hope for dragon dentistry, and encourage users to test with the [_Ranges TS_](https://wg21.link/ranges) and report their results.
+The best way to slay these dragons is to demonstrate that most do not exist, and that's the point of the [User feedback recommendation](#recommendation-solicit-ranges-ts-user-feedback) above. Where real dragons are actually encountered, [P0648 _C++ Stability, Velocity, and Deployment Plans_](https://wg21.link/p0684) is our best hope for mitigation. But caution is called for in the meantime.
 
 ***
