@@ -1,6 +1,6 @@
 |     |     |
 | --- | --- |
-| Document Number: | D0802R0 |
+| Document Number: | P0802R0 |
 | Date: | 2017-10-15 |
 | Reply-to: | Beman Dawes `<bdawes at acm dot org>` |
 |           | Nicolai Josuttis `<nico at josuttis.de>` |
