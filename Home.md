@@ -1,6 +1,6 @@
 |     |     |
 | --- | --- |
-| Document Number: | P0802R0 |
+| Document Number: | D0802R1 |
 | Date: | 2017-10-15 |
 | Reply-to: | Beman Dawes `<bdawes at acm dot org>` |
 |           | Nicolai Josuttis `<nico at josuttis.de>` |
@@ -8,7 +8,7 @@
 |           | Bob Steagall `<bob.steagall.cpp at gmail.com>` |
 | Audience: | Library, Library Evolution |
 
-# Applying Concepts to the Standard Library [R0]
+# Applying Concepts to the Standard Library [R1]
 
 ## Abstract
 
