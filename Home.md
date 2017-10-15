@@ -103,7 +103,7 @@ The "Big Picture" section above aims at enabling the C++ Concepts framework for 
 
 #### Policy: Apply C++ concepts to existing library components with great caution
 
-**Rationale:** [_Here be dragons_](en.wikipedia.org/wiki/Here_be_dragons). At the moment we simply do not know the extent of user code breakage that will be caused by applying C++ concepts as proposed by the _Ranges TS_.
+**Rationale:** [_Here be dragons_](en.wikipedia.org/wiki/Here_be_dragons). At the moment we simply do not know the extent of user code breakage that will be caused by applying C++ concepts as proposed by the _Ranges TS_. We do know that simply adding constraints via *requires-clause*s as replacements for now-traditional `enable-if` SFINAE is detectable, and that it has the potential to affect user code.  (See [`enable_if` vs. `requires`: A Case Study](wg21.link/p0552).)
 
 The way to slay these dragons is to demonstrate that most do not exist, and to pull the teeth of those that do exist. Support [_C++ Stability, Velocity, and Deployment Plans_](wg21.link/p0684) as our best hope for dragon dentistry, and encourage users to test with the [_Ranges TS_](wg21.link/ranges) and report their results.
 
