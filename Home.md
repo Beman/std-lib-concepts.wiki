@@ -18,7 +18,7 @@ Caution: This is the initial version of this paper; it has not yet been reviewed
 
 ## Background
 
-The Library Extensions Working Group (LEWG) in Toronto asked for a white paper:
+The Library Evolution Working Group (LEWG) in Toronto asked for a white paper:
 
 * How can [C++ Concepts](https://wg21.link/p0734r0) best be applied to the standard library?
 * What policies should the LEWG and LWG define to guide and facilitate such adoption?
