@@ -14,7 +14,7 @@
 
 Questions are raised and recommendations made regarding how to best apply [C++ Concepts](https://wg21.link/p0734r0) to the standard library. The most critical recommendation is that concepts for the standard library be based on the [_Ranges TS_](https://wg21.link/ranges) and adopted in two steps: fundamental concepts as soon as possible, followed by other _Ranges TS_ library changes (a.k.a. STL2) at a more considered pace. Additional recommendation details, background, and rationale are given.
 
-Caution: This is the initial version of this paper; it has not yet been reviewed by LEWG/LWG and its recommendations are subject to change. Updated revisions will be available at [wg21.link/p0734](https://wg21.link/p0734).
+Caution: This is the initial version of this paper; it has not yet been reviewed by LEWG/LWG and its recommendations are subject to change. Updated revisions will be available at [wg21.link/p0802](https://wg21.link/p0802).
 
 ## Background
 
